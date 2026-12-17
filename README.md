@@ -1,7 +1,4 @@
-<br />
-<p align="center">
-
-  <h1 align="center">Extended Reality with HMD-Assisted Guidance and Console 3D Overlay for Robotic Surgery Remote Mentoring</h1>
+<h1 align="center">Extended Reality with HMD-Assisted Guidance and Console 3D Overlay for Robotic Surgery Remote Mentoring</h1>
 
   <p align="center">
    RA-L 2024
@@ -14,7 +11,7 @@
     ·
     <a href="https://scholar.google.com/citations?user=E4efwTgAAAAJ&hl=en"><strong>Weixin Si</strong></a>
     ·
-    <a href="https://scholar.google.com/citations?user=PpzjA8UAAAAJ&hl=en"><strong>David Chun Man Yeung</strong></a> 
+    <a href="https://scholar.google.com/citations?user=PpzjA8UAAAAJ&hl=en"><strong>David Chun Man Yeung</strong></a>
     <br />
     ·
     <a href="https://www.med.cuhk.edu.hk/staff/dr-chan-ying-kuen-jason"><strong>Jason Ying-Kuen Chan</strong></a>
@@ -22,35 +19,46 @@
     <a href="http://www.cse.cuhk.edu.hk/~qdou/"><strong>Qi Dou</strong></a>
   </p>
 
-<!-- <p align="center"> 
-<img src="assets/demo.gif" alt="Demo GIF" />
-</p> -->
-
   <p align="center">
-    <!-- <a href='https://xxxxxxxx'>
-      <img src='https://img.shields.io/badge/Paper-PDF-green?style=flat&logo=arXiv&logoColor=green' alt='Paper PDF'></a> -->
-    <a href='https://chengkunli96.github.io/RMS-XR/' style='padding-left: 0.5rem;'><img src='https://img.shields.io/badge/RAL-Full Paper-red?style=flat&logo=Google%20chrome&logoColor=red' alt='RAL'></a>
-    <a href='https://chengkunli96.github.io/RMS-XR/' style='padding-left: 0.5rem;'><img src='https://img.shields.io/badge/Project-Page-blue?style=flat&logo=Google%20chrome&logoColor=blue' alt='Project Page'></a>
-    <!-- <a href='https://colab.research.google.com/drive/1imGIms3Y4RRtddA6IuxZ9bkP7N2gVVC_' style='padding-left: 0.5rem;'><img src='https://colab.research.google.com/assets/colab-badge.svg' alt='Google Colab'></a> -->
-    <!-- <a href='https://youtu.be/lCc1rHePEFQ' style='padding-left: 0.5rem;'>
-      <img src='https://img.shields.io/badge/Youtube-Video-red?style=flat&logo=youtube&logoColor=red' alt='Youtube Video'></a> -->
+    <a href="https://ieeexplore.ieee.org/document/10669229">Paper</a> ·
+    <a href="https://chengkunli96.github.io/RMS-XR/">Project page</a> ·
+    <a href="HololensServer/">Server</a> ·
+    <a href="HololensClient/">HoloLens client</a>
   </p>
 
-</p>
-<br />
-
-This repository is for the paper [Extended Reality with HMD-Assisted Guidance and Console 3D Overlay for Robotic Surgery Remote Mentoring](https://ieeexplore.ieee.org/document/10669229), RA-L 2024. In this paper, we propose an extended reality (XR) remote mentoring system for robotic surgery. The system employs an optical see-through head-mounted display (OST-HMD) to provide real-time 3D endoscopic visualization and enable remote mentors to offer surgical guidance through natural hand gestures and virtual surgical instruments.
+RMS-XR is the research implementation accompanying our [RA-L 2024 paper](https://ieeexplore.ieee.org/document/10669229). A remote mentor views a 3D reconstruction through an optical see-through headset and uses hand gestures to position virtual instruments. The console surgeon sees the guidance overlaid on the stereo views.
 
 ## Overview
 ![overview](docs/teaser.jpg)
 
-The prototype of our extended reality telementoring system. <span style='color: orange;'>A</span> is the console surgeon who operates the robotic arms to conduct the surgery. <span style='color: orange;'>B</span> is the local assistant, and his view will be transmitted to the console surgeon and remote mentor sides to enrich operation information. <span style='color: orange;'>C</span> is the remote mentor who monitors the surgery procedure and provides surgical guidance through natural hand gestures with built-in virtual surgical instruments in XR space.
+**A** operates the robot at the console. **B** shares a local camera view with the other participants. **C** provides guidance remotely using virtual instruments.
 
 ## Code
-The official implementation of this project has been trasnfered to [project](https://github.com/med-air/RMS-XR) under [Med-AIR](https://github.com/med-air).
+
+The two components communicate over TCP. The Linux server estimates disparity from a stereo image pair and sends color and depth information to the headset. The HoloLens 2 client renders a point cloud and returns tool poses and annotations for the console overlay.
+
+| Component | Requirements | Start here |
+| --- | --- | --- |
+| [Server](HololensServer/) | Linux, NVIDIA GPU, CUDA, TensorRT 8, OpenCV with viz, evpp | [Build and run with rectified image pairs](HololensServer/README.md) |
+| [Client](HololensClient/) | Unity 2020.3.35f1, Windows UWP tools, HoloLens 2 | [Restore packages and deploy](HololensClient/README.md) |
+
+```sh
+git clone https://github.com/chengkunli96/RMS-XR.git
+cd RMS-XR
+```
+
+Start the server with a calibrated stereo sequence, then connect the headset to the server's LAN address. The setup guides include scripts for fetching the model and client dependencies. Recordings, credentials and device signing certificates are excluded.
+
+**Research prototype.** This software has not been validated for clinical use. Use synthetic or de-identified inputs on a trusted, isolated network. The prototype transmits video and tracking data without authentication or encryption.
+
+## License
+
+RMS-XR source code is licensed under [Apache 2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for components with separate terms. Previously published MIT materials retain their [original notice](licenses/Previous-MIT.txt).
 
 ## 📝 Citation
-Welcom to cite our work, If you find it is useful for your research.
+
+If you use RMS-XR in your research, please cite the paper.
+
 ```bibtex
 @article{li2024extended,
   title={Extended reality with HMD-assisted guidance and console 3d overlay for robotic surgery remote mentoring},
@@ -62,4 +70,4 @@ Welcom to cite our work, If you find it is useful for your research.
 ```
 
 ## 🙋‍♀️ Feedback and Contact
-For further questions, pls feel free to contact [Chengkun Li](mailto:chengkunli@link.cuhk.edu.hk) or [Med-AIR](https://github.com/med-air).
+For questions, contact [Chengkun Li](mailto:chengkunli@link.cuhk.edu.hk) or [Med-AIR](https://github.com/med-air).

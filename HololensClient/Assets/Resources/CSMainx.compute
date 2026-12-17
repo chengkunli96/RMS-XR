@@ -1,0 +1,47 @@
+// Each #kernel tells which function to compile; you can have many kernels
+#pragma kernel CSMain
+
+// Create a RenderTexture with enableRandomWrite flag and set it
+// with cs.SetTexture
+Texture2D<float4> input_disp;
+Texture2D<float4> input_col;
+RWStructuredBuffer<float3> output_vtx;
+RWStructuredBuffer<float4> output_col;
+
+struct Camera
+{
+    int imgw;
+    int imgh;
+    float f;
+    float b;
+    float cx;
+    float cy;
+    int minDisp;
+    int maxDisp;
+};
+
+StructuredBuffer<Camera> camera_buffer;
+
+float4 center;
+float mindisp;
+
+[numthreads(8,8,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    float x = id.x;
+    float y = id.y;
+    float d = input_disp[id.xy].x * (camera_buffer[0].maxDisp - camera_buffer[0].minDisp) + camera_buffer[0].minDisp;
+
+    float z = camera_buffer[0].f * camera_buffer[0].b / d;
+    x = z * (x - camera_buffer[0].cx) / camera_buffer[0].f;  // image coord to camera coord, right hand
+    y = z * (y - camera_buffer[0].cy) / camera_buffer[0].f;
+    int pid = camera_buffer[0].imgw * id.y + id.x;
+    output_vtx[pid] = float3(x / 1000.0f, y / 1000.0f, z / 1000.0f) - center.xyz;  // mm to m
+    output_col[pid] = input_col[id.xy];
+
+    if (d < 5)
+    {
+        output_vtx[pid] = float3(0, 0, 0);
+        output_col[pid] = float4(0, 0, 0, 1);
+    }
+}
