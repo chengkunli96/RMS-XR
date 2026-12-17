@@ -97,18 +97,6 @@ film.addEventListener('timeupdate', () => {
   });
 });
 
-const tabs = $$('.figure-tabs button');
-function chooseFigure(tab) {
-  tabs.forEach(button => {
-    const selected = tab === button;
-    button.setAttribute('aria-pressed', String(selected));
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
-  });
-}
-$('.figure-tabs').hidden = false;
-tabs.forEach(tab => tab.addEventListener('click', () => chooseFigure(tab)));
-chooseFigure(tabs[0]);
-
 const viewer = $('#viewer');
 const viewport = $('.viewport');
 const fullFigure = $('.viewport img');
@@ -124,11 +112,18 @@ if (typeof viewer.showModal === 'function') {
   $$('.figure-link').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    fullFigure.alt = link.querySelector('img').alt;
+    const preview = link.querySelector('img');
+    fullFigure.alt = preview.alt;
+    fullFigure.style.aspectRatio = preview.getAttribute('width') + ' / ' + preview.getAttribute('height');
     fullFigure.src = link.href;
     $('.viewer-tools a').href = link.href;
     viewer.showModal();
-    setZoom(false);
+    // The mobile diagram stacks two views of one image. Map taps back to the original.
+    const image = event.target.closest('img');
+    const rect = image?.getBoundingClientRect();
+    const x = rect ? (event.clientX - rect.left) / rect.width : 0.5;
+    const y = rect ? (event.clientY - rect.top) / rect.height : 0.5;
+    setZoom(mobile.matches && innerHeight > innerWidth, x, y);
   }));
   $('#dismiss').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });

@@ -26,8 +26,8 @@
   <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
   <link rel="preload" href="static/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="static/css/project.css">
-  <script src="static/js/project.js" defer></script>
+  <link rel="stylesheet" href="static/css/project.css?v=2">
+  <script src="static/js/project.js?v=2" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -53,6 +53,7 @@
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
     <symbol id="server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.5M7 17.5h.5"/></symbol>
+    <symbol id="console" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14.5" rx="2"/><path d="M8 21h8m-4-3.5V21M5 12q3-4 7-1t7-1m-3-4-4 4"/></symbol>
     <symbol id="headset" viewBox="0 0 24 24"><path d="M3 10 5 6q1-2 4-2h6q3 0 4 2l2 4M2 11q0-2 2-2h16q2 0 2 2v6q0 3-3 3h-2q-1.5 0-3-2l-1-1q-1-1-2 0l-1 1q-1.5 2-3 2H5q-3 0-3-3Z"/><path d="M6 13h3"/></symbol>
   </svg>
 
@@ -153,33 +154,72 @@
         <p class="eyebrow">Method</p>
         <div class="section-heading">
           <h2 id="method-title">How the system works</h2>
-          <div class="figure-tabs" aria-label="Select figure" hidden>
-            <button aria-pressed="true" aria-controls="setup">System setup</button>
-            <button aria-pressed="false" aria-controls="pipeline">Architecture</button>
-          </div>
+          <a class="abstract-link" href="#abstract">Read abstract <svg aria-hidden="true"><use href="#up"/></svg></a>
         </div>
-        <figure id="setup">
+        <figure id="setup" aria-labelledby="setup-title">
           <a class="figure-link" href="assets/images/teaser.png" aria-label="Enlarge the system setup figure">
+            <div class="figure-heading">
+              <h3 id="setup-title"><span>01</span>System setup</h3>
+              <span class="enlarge"><svg aria-hidden="true"><use href="#expand"/></svg>Enlarge</span>
+            </div>
             <img src="assets/images/teaser.webp" loading="lazy" width="2520" height="533" alt="A console surgeon and a local assistant share endoscopic and headset views with a remote mentor. Guidance returns as a 3D overlay.">
-            <span><svg><use href="#expand"/></svg></span>
           </a>
-          <figcaption>The console surgeon <b>(A)</b> operates the robot. The local assistant <b>(B)</b> shares a view of the room. The remote mentor <b>(C)</b> sees both the endoscopic scene and the assistant’s view, then places virtual tools in the 3D reconstruction.</figcaption>
+          <figcaption>
+            <div>
+              <h4><span>A</span>Console surgeon</h4>
+              <p>The surgeon operates the robot and sees the mentor’s virtual instruments overlaid on the stereo endoscopic video.</p>
+            </div>
+            <div>
+              <h4><span>B</span>Local assistant</h4>
+              <p>The assistant’s headset shares a view of the operating room with both the surgeon and the remote mentor.</p>
+            </div>
+            <div>
+              <h4><span>C</span>Remote mentor</h4>
+              <p>The mentor sees both views and uses hand gestures to position virtual tools or label anatomy in the 3D scene.</p>
+            </div>
+          </figcaption>
         </figure>
-        <figure id="pipeline">
+
+        <figure id="pipeline" aria-labelledby="pipeline-title">
           <a class="figure-link" href="assets/images/method.png" aria-label="Enlarge the system architecture diagram">
-            <img src="assets/images/method.webp" loading="lazy" width="2760" height="1210" alt="Architecture showing stereo input, disparity estimation, point cloud rendering, pose feedback and the occlusion-aware overlay.">
-            <span><svg><use href="#expand"/></svg></span>
+            <div class="figure-heading">
+              <h3 id="pipeline-title"><span>02</span>System architecture</h3>
+              <span class="enlarge"><svg aria-hidden="true"><use href="#expand"/></svg>Enlarge</span>
+            </div>
+            <div class="architecture-diagram">
+              <img src="assets/images/method.webp" loading="lazy" width="2760" height="1210" alt="Architecture showing stereo input, disparity estimation, point cloud rendering, pose feedback and the occlusion-aware overlay.">
+              <img src="assets/images/method.webp" loading="lazy" width="2760" height="1210" alt="">
+            </div>
           </a>
-          <figcaption>The server estimates disparity from paired endoscopic frames. The headset reconstructs the scene and sends the mentor’s tool poses back. The console compares tool depth with scene depth to determine which parts of each tool should be visible in each eye.</figcaption>
+          <figcaption>
+            <div>
+              <h4><svg aria-hidden="true"><use href="#server"/></svg>Stereo processing</h4>
+              <p>The server compares left and right endoscopic frames to estimate disparity. It sends the disparity map and color image to the headset.</p>
+            </div>
+            <div>
+              <h4><svg aria-hidden="true"><use href="#headset"/></svg>3D reconstruction</h4>
+              <p>The headset renders a 3D point cloud from these images and sends the position and orientation of each virtual tool back to the server.</p>
+            </div>
+            <div>
+              <h4><svg aria-hidden="true"><use href="#console"/></svg>Depth-aware overlay</h4>
+              <p>For each eye, the console compares tool depth with tissue depth. Parts of a virtual tool behind tissue disappear from view.</p>
+            </div>
+          </figcaption>
         </figure>
-        <details class="abstract">
-          <summary>Abstract <svg><use href="#down"/></svg></summary>
-          <div>
-            <p>The concept of remote-guided surgery has garnered significant attention among researchers as a possible solution to transcend geographic barriers and facilitate the integration of medical resources across diverse regions. However, establishing effective communication channels between remote specialists and surgeons poses an ongoing challenge in this field.</p>
-            <p>In this paper, we propose an extended reality (XR) remote mentoring system for robotic surgery. The system employs an optical see-through head-mounted display (OST-HMD) to provide real-time 3D endoscopic visualization and enable remote mentors to offer surgical guidance through natural hand gestures and virtual surgical instruments. Additionally, a console 3D overlay method is introduced to enhance the depth perception of the console surgeon by stereo occlusion-aware overlaying augmented surgical tools onto the real endoscopic video. The system incorporates the assistant's role in the surgical team by transmitting the assistant's view to the console surgeon and remote mentor, enriching the information in the operating room.</p>
-            <p>Latency and accuracy experiments have proved the efficiency of the system. The user study in a simulated surgical task shows promising performance for optimizing user experience and reducing communication costs.</p>
+
+        <section class="abstract" id="abstract" aria-labelledby="abstract-title">
+          <div class="abstract-heading">
+            <p class="eyebrow">IEEE RA-L 2024</p>
+            <h3 id="abstract-title">Abstract</h3>
+            <a class="paper-link" href="https://ieeexplore.ieee.org/document/10669229">Read the full paper <svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
-        </details>
+          <div class="abstract-text">
+            <p>The concept of remote-guided surgery has garnered significant attention among researchers as a possible solution to transcend geographic barriers and facilitate the integration of medical resources across diverse regions. However, establishing effective communication channels between remote specialists and surgeons poses an ongoing challenge in this field.</p>
+            <p>In this paper, we propose an <strong>extended reality (XR) remote mentoring system</strong> for robotic surgery. The system employs an optical see-through head-mounted display (OST-HMD) to provide real-time 3D endoscopic visualization and enable remote mentors to offer surgical guidance through natural hand gestures and virtual surgical instruments.</p>
+            <p>Additionally, a <strong>console 3D overlay method</strong> is introduced to enhance the depth perception of the console surgeon by stereo occlusion-aware overlaying augmented surgical tools onto the real endoscopic video. The system incorporates the assistant's role in the surgical team by transmitting the assistant's view to the console surgeon and remote mentor, enriching the information in the operating room.</p>
+            <p>Latency and accuracy experiments have proved the efficiency of the system. The <strong>user study in a simulated surgical task</strong> shows promising performance for optimizing user experience and reducing communication costs.</p>
+          </div>
+        </section>
       </div>
     </section>
 
